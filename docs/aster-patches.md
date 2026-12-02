@@ -23,9 +23,9 @@ Historical and current tag schemes in this repository:
 |---|---|
 | Upstream base | `v0.101.0` |
 | Integration branch | `upgrade/iroh-docs-v0.101` (a historical per-minor name; the next upstream base gets `upgrade/iroh-docs-v<upstream version>`) |
-| Tag | `aster-iroh-docs-v0.101.1037` (`aster-iroh-docs-v0.101.1036` is the previous pin) |
-| Pinned commit | `013ef462322237fb1245a3c4aeb1d1e4096081fc` |
-| Crate version | 0.101.1037 (workspace spec `iroh-docs = "0.101.1037"`) |
+| Tag | `aster-iroh-docs-v0.101.1038` (`aster-iroh-docs-v0.101.1037-p1` is the previous pin) |
+| Pinned commit | `5df16b6eca0a18e3db01840d2e89dbf41ebdf185` |
+| Crate version | 0.101.1038 (workspace spec `iroh-docs = "0.101.1038"`) |
 | Source repository | `https://forge.emrul.dev/Aster/iroh-docs.git` |
 
 The fork's own `[patch.crates-io]` (row 9, last re-pinned in 0.101.1037) pins iroh `b010df8a65` (1.5.1001, `aster-iroh-v1.5.1001`), noq `819373faf` (1.5.1001, `aster-noq-v1.5.1001`), iroh-blobs `ed663eaf` (0.105.1001, `aster-iroh-blobs-v0.105.1001`), iroh-gossip `a7a8c52b` (0.103.1001, `aster-iroh-gossip-v0.103.1001`) and iroh-util `e83da6f8` (0.7.1001, `aster-iroh-util-v0.7.1001-p2`). The upstream base stays `v0.101.0`: no newer iroh-docs release. iroh-docs moved to irpc 1.0 in 0.101.1037 (one irpc in the graph, shared with iroh-blobs 0.105). (Ledger drift fixed in this edit: the bootstrap pin line named `34b90850`, the 0.101.1035-p1 pin, although `d5b773dc` (0.101.1036) was current.)
@@ -202,7 +202,15 @@ Before the current branch model, fork `main` mirrored upstream `main` and was re
 
 ## History
 
-### 0.101.1037 (2026-11-24), current
+### 0.101.1038 (2026-12-02), current
+
+| Upstream base | Tag | Pinned commit | Branch |
+|---|---|---|---|
+| `v0.101.0` | `aster-iroh-docs-v0.101.1038` | `5df16b6eca0a18e3db01840d2e89dbf41ebdf185` | `upgrade/iroh-docs-v0.101` |
+
+- **2026-12-02, `aster-iroh-docs-v0.101.1038`** (`5df16b6`): row 90, `Doc::set_bytes_durable_as`. A code change, so a new version: `c5289c1` (cherry-pick of `55f51df`, topic `feat/set-bytes-durable-as`) and `5df16b6` (release 0.101.1038, `Cargo.toml` and lock). Built on `716d831` (the 0.101.1037-p1 re-pin), so the iroh, noq, iroh-blobs, iroh-gossip and iroh-util pins are those of 0.101.1037-p1. Validation: `cargo test --all-features` 0 failed (lib 149 passed, 1 ignored; `tests/set_bytes_durable_as.rs` 4 passed); clippy `-D warnings` (all features, all targets) passes; a mutation that stores the author fails two of the four new tests. Aster consumer trial (aster-rpc-internal `a181d7f5`): the workspace builds (all targets), and the core docs (15) and enrollment (68) and facade docs and enrollment (140) tests pass. For Aster's L6, a memory-only root author for root publication.
+
+### 0.101.1037 (2026-11-24)
 
 | Upstream base | Tag | Pinned commit | Branch |
 |---|---|---|---|
