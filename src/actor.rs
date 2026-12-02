@@ -156,6 +156,20 @@ enum ReplicaAction {
         #[debug("reply")]
         reply: oneshot::Sender<Result<()>>,
     },
+    /// [`Self::InsertLocal`], signed by an author the caller holds instead of
+    /// one resolved from the store. The author is never stored.
+    InsertLocalAs {
+        /// The signing author. Its secret must stay out of logs.
+        #[debug(skip)]
+        author: Author,
+        key: Bytes,
+        hash: Hash,
+        len: u64,
+        #[debug(skip)]
+        value: Option<Bytes>,
+        #[debug("reply")]
+        reply: oneshot::Sender<Result<()>>,
+    },
     DeletePrefix {
         author: AuthorId,
         key: Bytes,
@@ -490,6 +504,30 @@ impl SyncHandle {
     ) -> Result<()> {
         let (reply, rx) = oneshot::channel();
         let action = ReplicaAction::InsertLocal {
+            author,
+            key,
+            hash,
+            len,
+            value,
+            reply,
+        };
+        self.send_replica(namespace, action).await?;
+        rx.await?
+    }
+
+    /// [`Self::insert_local`] signed by `author` itself. The store is never
+    /// asked for the author and never learns its secret.
+    pub async fn insert_local_as(
+        &self,
+        namespace: NamespaceId,
+        author: Author,
+        key: Bytes,
+        hash: Hash,
+        len: u64,
+        value: Option<Bytes>,
+    ) -> Result<()> {
+        let (reply, rx) = oneshot::channel();
+        let action = ReplicaAction::InsertLocalAs {
             author,
             key,
             hash,
@@ -1267,6 +1305,25 @@ impl Actor {
             } => {
                 send_reply_with_async(reply, self, async move |this| {
                     let author = get_author(&mut this.store, &author)?;
+                    let mut replica = this.states.replica(namespace, &mut this.store)?;
+                    replica
+                        .insert_with_value(&key, &author, hash, len, value)
+                        .await?;
+                    this.metrics.new_entries_local.inc();
+                    this.metrics.new_entries_local_size.inc_by(len);
+                    Ok(())
+                })
+                .await
+            }
+            ReplicaAction::InsertLocalAs {
+                author,
+                key,
+                hash,
+                len,
+                value,
+                reply,
+            } => {
+                send_reply_with_async(reply, self, async move |this| {
                     let mut replica = this.states.replica(namespace, &mut this.store)?;
                     replica
                         .insert_with_value(&key, &author, hash, len, value)
