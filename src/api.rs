@@ -32,9 +32,9 @@ use self::{
         FingerprintRequest, GetAllowedWritersRequest, GetDownloadPolicyRequest, GetExactRequest,
         GetManyRequest, GetManyVecRequest, GetSyncPeersRequest, ImportRequest, LeaveRequest,
         ListRequest, OpenRequest, RetireWriteAuthorityRequest, SequenceRequest,
-        SetAllowedWritersRequest, SetDownloadPolicyRequest, SetDurableRequest, SetHashRequest,
-        SetManyDurableRequest, SetRequest, ShareMode, ShareRequest, StartSyncRequest,
-        StatusRequest, SubscribeRequest,
+        SetAllowedWritersRequest, SetDownloadPolicyRequest, SetDurableAsRequest, SetDurableRequest,
+        SetHashRequest, SetManyDurableRequest, SetRequest, ShareMode, ShareRequest,
+        StartSyncRequest, StatusRequest, SubscribeRequest,
     },
 };
 use crate::{
@@ -372,6 +372,33 @@ impl Doc {
             .rpc(SetDurableRequest {
                 doc_id: self.namespace_id,
                 author_id,
+                key: key.into(),
+                value: value.into(),
+            })
+            .await??;
+        Ok(response.entry.content_hash())
+    }
+
+    /// [`Self::set_bytes_durable`], signed by `author` itself.
+    ///
+    /// The author is not looked up in the docs store and is never written to
+    /// it: after the call the store's author table is exactly as before, so a
+    /// root author can sign for the length of a session and leave no secret
+    /// on disk. Timestamp, content handling, events and durability are those
+    /// of [`Self::set_bytes_durable`]. The secret travels in the request, so
+    /// use it on an in-process client only.
+    pub async fn set_bytes_durable_as(
+        &self,
+        author: &Author,
+        key: impl Into<Bytes>,
+        value: impl Into<Bytes>,
+    ) -> Result<Hash> {
+        self.ensure_open()?;
+        let response = self
+            .inner
+            .rpc(SetDurableAsRequest {
+                doc_id: self.namespace_id,
+                author: author.clone(),
                 key: key.into(),
                 value: value.into(),
             })

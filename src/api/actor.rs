@@ -23,10 +23,11 @@ use super::{
         LeaveResponse, ListRequest, ListResponse, OpenRequest, OpenResponse,
         RetireWriteAuthorityRequest, RetireWriteAuthorityResponse, SequenceRequest,
         SequenceResponse, SetAllowedWritersRequest, SetAllowedWritersResponse,
-        SetDownloadPolicyRequest, SetDownloadPolicyResponse, SetDurableRequest, SetHashRequest,
-        SetHashResponse, SetManyDurableRequest, SetManyDurableResponse, SetRequest, SetResponse,
-        ShareMode, ShareRequest, ShareResponse, StartSyncRequest, StartSyncResponse, StatusRequest,
-        StatusResponse, SubscribeRequest, SubscribeResponse,
+        SetDownloadPolicyRequest, SetDownloadPolicyResponse, SetDurableAsRequest,
+        SetDurableRequest, SetHashRequest, SetHashResponse, SetManyDurableRequest,
+        SetManyDurableResponse, SetRequest, SetResponse, ShareMode, ShareRequest, ShareResponse,
+        StartSyncRequest, StartSyncResponse, StatusRequest, StatusResponse, SubscribeRequest,
+        SubscribeResponse,
     },
     DocsApi, RpcError, RpcResult,
 };
@@ -130,6 +131,13 @@ impl RpcActor {
                 let result = self.doc_set_durable(inner).await;
                 if let Err(e) = tx.send(result).await {
                     error!("Failed to send SetDurable response: {}", e);
+                }
+            }
+            DocsMessage::SetDurableAs(set) => {
+                let WithChannels { tx, inner, .. } = set;
+                let result = self.doc_set_durable_as(inner).await;
+                if let Err(e) = tx.send(result).await {
+                    error!("Failed to send SetDurableAs response: {}", e);
                 }
             }
             DocsMessage::SetManyDurable(set) => {
@@ -666,6 +674,54 @@ impl RpcActor {
         // merely present in the actor's open write transaction: a hard kill
         // right after the acknowledgement otherwise loses the record while
         // its blob metadata is already committed.
+        self.sync
+            .flush_store()
+            .await
+            .map_err(|e| RpcError::new(&*e))?;
+        let entry = self
+            .sync
+            .get_exact(doc_id, author_id, key, false)
+            .await
+            .map_err(|e| RpcError::new(&*e))?
+            .ok_or_else(|| RpcError::new(&*anyhow!("failed to get entry after insertion")))?;
+        self.hold_until_protected(tag);
+        Ok(SetResponse { entry })
+    }
+
+    /// [`Self::doc_set_durable`] signed by the request's own author, which is
+    /// never resolved from or written to the store. Same import, barrier,
+    /// insert, flush and read-back; only the signer differs.
+    pub(super) async fn doc_set_durable_as(
+        &self,
+        req: SetDurableAsRequest,
+    ) -> RpcResult<SetResponse> {
+        let blobs_store = self.blob_store();
+        let SetDurableAsRequest {
+            doc_id,
+            author,
+            key,
+            value,
+        } = req;
+        let author_id = author.id();
+        let len = value.len();
+        let inline_value = self.inline_value(&value);
+        let tag = blobs_store
+            .add_bytes(value)
+            .temp_tag()
+            .await
+            .map_err(|e| RpcError::new(&e))?;
+        blobs_store.sync_db().await.map_err(|e| RpcError::new(&e))?;
+        self.sync
+            .insert_local_as(
+                doc_id,
+                author,
+                key.clone(),
+                tag.hash(),
+                len as u64,
+                inline_value,
+            )
+            .await
+            .map_err(|e| RpcError::new(&*e))?;
         self.sync
             .flush_store()
             .await

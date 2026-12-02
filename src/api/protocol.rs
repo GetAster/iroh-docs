@@ -142,6 +142,31 @@ pub struct SetDurableRequest {
     pub value: Bytes,
 }
 
+/// [`SetDurableRequest`] signed by an [`Author`] the caller holds, which the
+/// docs store is never asked for and never stores.
+///
+/// The request carries the author's secret key, so it is only for in-process
+/// clients (the RPC transport of a remote client would send the secret over
+/// the wire), and its `Debug` output redacts it.
+#[derive(Serialize, Deserialize, Clone)]
+pub struct SetDurableAsRequest {
+    pub doc_id: NamespaceId,
+    pub author: Author,
+    pub key: Bytes,
+    pub value: Bytes,
+}
+
+impl std::fmt::Debug for SetDurableAsRequest {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("SetDurableAsRequest")
+            .field("doc_id", &self.doc_id)
+            .field("author", &self.author.id())
+            .field("key", &self.key)
+            .field("value_len", &self.value.len())
+            .finish()
+    }
+}
+
 /// Many [`SetDurableRequest`]s for one author with one commit per store: the
 /// blob store's metadata for every value is committed before any of the
 /// document records is inserted, and the document records are committed
@@ -507,6 +532,8 @@ pub enum DocsProtocol {
     EntriesSince(EntriesSinceRequest),
     #[rpc(tx = oneshot::Sender<RpcResult<SetManyDurableResponse>>)]
     SetManyDurable(SetManyDurableRequest),
+    #[rpc(tx = oneshot::Sender<RpcResult<SetResponse>>)]
+    SetDurableAs(SetDurableAsRequest),
 }
 
 /// Options to configure what is included in a [`iroh::EndpointAddr`].
