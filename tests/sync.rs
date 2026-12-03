@@ -2251,3 +2251,152 @@ mod redrive_collector_tests {
         assert!(err.to_string().contains("unexpected"), "got: {err}");
     }
 }
+
+/// Stopping the docs engine with a download held mid-transfer returns, and
+/// nothing the download fetches is written to the blob store afterwards. The
+/// node shuts its blob store down after the engine, and a download still
+/// writing then finds the store gone mid-write, which poisons the entry and
+/// loses the content. The writer holds the transfer mid-way, the replica's
+/// engine stops, then the writer releases it. Once the writer has seen the
+/// transfer end, the replica's store holds no more of the content than when
+/// the engine stopped. (A dropped download also stops at its next progress
+/// report; the engine's downloader shutdown makes the end certain before it
+/// returns, which this held transfer cannot tell apart.)
+#[tokio::test]
+async fn engine_shutdown_ends_a_download_in_flight() -> Result<()> {
+    use iroh::protocol::ProtocolHandler;
+    use iroh_blobs::provider::events::{
+        EventMask, EventSender, ProviderMessage, RequestMode, RequestUpdate, ThrottleMode,
+    };
+    const BOUND: Duration = Duration::from_secs(30);
+
+    let (events, mut messages) = EventSender::channel(
+        16,
+        EventMask {
+            get: RequestMode::NotifyLog,
+            throttle: ThrottleMode::Intercept,
+            ..EventMask::DEFAULT
+        },
+    );
+    // Let 32 chunk groups (half the value) through, then hold the transfer until released.
+    let (stalled_tx, stalled_rx) = tokio::sync::oneshot::channel::<()>();
+    let (release_tx, mut release_rx) = tokio::sync::oneshot::channel::<()>();
+    let (outcome_tx, outcome_rx) = tokio::sync::oneshot::channel::<Option<RequestUpdate>>();
+    let gate = tokio::spawn(async move {
+        let mut stalled_tx = Some(stalled_tx);
+        let mut outcome_tx = Some(outcome_tx);
+        let mut held: Vec<
+            irpc::channel::oneshot::Sender<iroh_blobs::provider::events::EventResult>,
+        > = Vec::new();
+        let mut allowed = 0;
+        let mut released = false;
+        loop {
+            tokio::select! {
+                _ = &mut release_rx, if !released => {
+                    released = true;
+                    for tx in held.drain(..) {
+                        tx.send(Ok(())).await.ok();
+                    }
+                }
+                message = messages.recv() => {
+                    let Some(message) = message else { break };
+                    match message {
+                        ProviderMessage::Throttle(message) => {
+                            if released || allowed < 32 {
+                                allowed += 1;
+                                message.tx.send(Ok(())).await.ok();
+                            } else {
+                                held.push(message.tx);
+                                if let Some(tx) = stalled_tx.take() {
+                                    tx.send(()).ok();
+                                }
+                            }
+                        }
+                        ProviderMessage::GetRequestReceivedNotify(mut msg) => {
+                            if let Some(tx) = outcome_tx.take() {
+                                tokio::spawn(async move {
+                                    let mut last = None;
+                                    while let Ok(Some(update)) = msg.rx.recv().await {
+                                        let end = matches!(
+                                            update,
+                                            RequestUpdate::Completed(_) | RequestUpdate::Aborted(_)
+                                        );
+                                        last = Some(update);
+                                        if end {
+                                            break;
+                                        }
+                                    }
+                                    tx.send(last).ok();
+                                });
+                            }
+                        }
+                        _ => {}
+                    }
+                }
+            }
+        }
+    });
+
+    let writer = test_node(SecretKey::generate())
+        .await?
+        .blob_events(events)
+        .spawn()
+        .await?;
+    let replica = spawn_node(
+        1,
+        &mut test_rng(b"engine_shutdown_ends_a_download_in_flight"),
+    )
+    .await?;
+    let author = writer.docs().author_create().await?;
+    let doc = writer.docs().create().await?;
+    let value = vec![7u8; 1024 * 1024];
+    doc.set_bytes(author, b"k".to_vec(), value).await?;
+    let ticket = doc
+        .share(ShareMode::Read, AddrInfoOptions::RelayAndAddresses)
+        .await?;
+    let _rdoc = replica.docs().import(ticket).await?;
+    let hash = doc
+        .get_exact(author, b"k".to_vec(), false)
+        .await?
+        .context("the writer's entry")?
+        .content_hash();
+
+    tokio::time::timeout(BOUND, stalled_rx)
+        .await
+        .context("the download never reached the held part")??;
+    tokio::time::timeout(BOUND, replica.docs_protocol().shutdown())
+        .await
+        .context("the engine did not stop with a download in flight")?;
+    let stored = |replica: &Node| {
+        let store = replica.blobs().clone();
+        async move {
+            anyhow::Ok(
+                store
+                    .remote()
+                    .local(iroh_blobs::HashAndFormat::raw(hash))
+                    .await?
+                    .local_bytes(),
+            )
+        }
+    };
+    let at_stop = stored(&replica).await?;
+    assert!(at_stop > 0, "the held transfer had stored nothing");
+    release_tx.send(()).ok();
+
+    let outcome = tokio::time::timeout(BOUND, outcome_rx)
+        .await
+        .context("the transfer never ended")??;
+    assert!(
+        !matches!(outcome, Some(RequestUpdate::Completed(_))),
+        "the download outlived the engine and finished: {outcome:?}"
+    );
+    assert_eq!(
+        stored(&replica).await?,
+        at_stop,
+        "the download wrote to the store after the engine stopped ({outcome:?})"
+    );
+    gate.abort();
+    replica.shutdown().await?;
+    writer.shutdown().await?;
+    Ok(())
+}

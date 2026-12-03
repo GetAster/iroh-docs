@@ -102,6 +102,10 @@ pub struct Builder {
     /// peers cannot download blobs from it (inline values and docs sync
     /// still work). Used to prove content arrives without a download.
     accept_blobs: bool,
+    /// Provider events of the node's blobs protocol, to watch or hold the
+    /// transfers it serves.
+    #[debug(skip)]
+    blob_events: Option<iroh_blobs::provider::events::EventSender>,
 }
 
 impl Builder {
@@ -140,7 +144,7 @@ impl Builder {
         if self.accept_blobs {
             router = router.accept(
                 iroh_blobs::ALPN,
-                iroh_blobs::BlobsProtocol::new(&blobs, None),
+                iroh_blobs::BlobsProtocol::new(&blobs, self.blob_events.clone()),
             );
         }
         router = router.accept(iroh_docs::ALPN, docs.clone());
@@ -188,6 +192,13 @@ impl Builder {
         self
     }
 
+    /// Report the blobs protocol's provider events to `events`.
+    #[allow(dead_code)]
+    pub fn blob_events(mut self, events: iroh_blobs::provider::events::EventSender) -> Self {
+        self.blob_events = Some(events);
+        self
+    }
+
     fn new(storage: Storage, endpoint: Endpoint) -> Self {
         Self {
             endpoint,
@@ -197,6 +208,7 @@ impl Builder {
             clock: None,
             max_inline_value_size: None,
             accept_blobs: true,
+            blob_events: None,
         }
     }
 }

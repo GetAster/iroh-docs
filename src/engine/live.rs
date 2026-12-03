@@ -960,6 +960,17 @@ impl LiveActor {
     async fn shutdown(&mut self) -> anyhow::Result<()> {
         // cancel all subscriptions
         self.subscribers.clear();
+        // Downloads write into the blob store, which the node shuts down after
+        // this engine. End them here, while the store is open: a download
+        // that outlives the store finds it gone mid-write and the store
+        // poisons that entry. Its content stays missing and is fetched again
+        // when the namespace next syncs.
+        self.download_tasks.abort_all();
+        while self.download_tasks.join_next().await.is_some() {}
+        self.download_task_ids.clear();
+        if let Err(err) = self.downloader.shutdown().await {
+            debug!(?err, "downloader already ended");
+        }
         let (gossip_shutdown_res, _store) = tokio::join!(
             // quit the gossip topics and task loops.
             self.gossip.shutdown(),

@@ -462,12 +462,23 @@ impl Engine {
     }
 
     /// Shutdown the engine.
+    /// Stop the engine: its syncs, gossip and content downloads end before
+    /// this returns. A second call, or a call after the engine ended, is a
+    /// no-op, so a node may stop the engine ahead of the router that also
+    /// stops it.
     pub async fn shutdown(&self) -> Result<()> {
         let (reply, reply_rx) = oneshot::channel();
-        self.to_live_actor
+        if self
+            .to_live_actor
             .send(ToLiveActor::Shutdown { reply })
-            .await?;
-        reply_rx.await?;
+            .await
+            .is_err()
+        {
+            return Ok(());
+        }
+        // The actor drops the reply only if it ended without shutting down
+        // cleanly, which it has already logged.
+        reply_rx.await.ok();
         Ok(())
     }
 }
