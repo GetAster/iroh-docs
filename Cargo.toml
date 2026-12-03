@@ -1,6 +1,6 @@
 [package]
 name = "iroh-docs"
-version = "0.101.1038"
+version = "0.101.1039"
 edition = "2021"
 readme = "README.md"
 description = "Iroh sync"
@@ -30,7 +30,7 @@ futures-buffered = "0.2.4"
 hex = "0.4"
 iroh = { version = "1", default-features = false }
 iroh-tickets = { version = "1" }
-iroh-blobs = { version = "0.105.1001", default-features = false }
+iroh-blobs = { version = "0.105.1002", default-features = false }
 iroh-gossip = { version = "0.103.1001", features = ["net"], default-features = false }
 iroh-metrics = { version = "1", default-features = false }
 irpc = { version = "1.0", default-features = false, features = ["derive", "stream"] }
@@ -106,7 +106,7 @@ cfg_aliases = "0.2.1"
 iroh = { git = "https://forge.emrul.dev/Aster/iroh.git", rev = "e3d62a07059bf81fb7f276a9ad362a4eb1b8911c" }
 iroh-base = { git = "https://forge.emrul.dev/Aster/iroh.git", rev = "e3d62a07059bf81fb7f276a9ad362a4eb1b8911c" }
 iroh-relay = { git = "https://forge.emrul.dev/Aster/iroh.git", rev = "e3d62a07059bf81fb7f276a9ad362a4eb1b8911c" }
-iroh-blobs = { git = "https://forge.emrul.dev/Aster/iroh-blobs.git", rev = "e3ba61075a9d79ede0ab3ddce5bc3d896c30d533" }
+iroh-blobs = { git = "https://forge.emrul.dev/Aster/iroh-blobs.git", rev = "8433aefd3268e1cb5333f3ff4ed61fbbc8834e61" }
 noq = { git = "https://forge.emrul.dev/Aster/noq.git", rev = "c61de27d93256fff66c12918acabdb18f64391dc" }
 noq-udp = { git = "https://forge.emrul.dev/Aster/noq.git", rev = "c61de27d93256fff66c12918acabdb18f64391dc" }
 noq-proto = { git = "https://forge.emrul.dev/Aster/noq.git", rev = "c61de27d93256fff66c12918acabdb18f64391dc" }

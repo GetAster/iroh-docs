@@ -1840,8 +1840,8 @@ dependencies = [
 
 [[package]]
 name = "iroh-blobs"
-version = "0.105.1001"
-source = "git+https://forge.emrul.dev/Aster/iroh-blobs.git?rev=e3ba61075a9d79ede0ab3ddce5bc3d896c30d533#e3ba61075a9d79ede0ab3ddce5bc3d896c30d533"
+version = "0.105.1002"
+source = "git+https://forge.emrul.dev/Aster/iroh-blobs.git?rev=8433aefd3268e1cb5333f3ff4ed61fbbc8834e61#8433aefd3268e1cb5333f3ff4ed61fbbc8834e61"
 dependencies = [
  "bao-tree",
  "bytes",
@@ -1903,7 +1903,7 @@ dependencies = [
 
 [[package]]
 name = "iroh-docs"
-version = "0.101.1038"
+version = "0.101.1039"
 dependencies = [
  "anyhow",
  "async-channel",
@@ -4157,7 +4157,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.3.4",
+ "getrandom 0.4.2",
  "once_cell",
  "rustix",
  "windows-sys 0.61.2",
