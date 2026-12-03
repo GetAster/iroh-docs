@@ -985,6 +985,7 @@ impl LiveActor {
                 .subscribe(self.replica_events_tx.clone());
             self.sync.open(namespace, opts).await?;
             self.state.insert(namespace);
+            self.record_stored_gaps(namespace).await;
         }
         // add the peers stored for this document
         match self.sync.get_sync_peers(namespace).await {
@@ -1012,6 +1013,70 @@ impl LiveActor {
         }
         self.join_peers(namespace, peers).await?;
         Ok(())
+    }
+
+    /// Record the stored entries of `namespace` whose content is not complete
+    /// locally, before any sync of it runs. A gap is otherwise learned only
+    /// from the insert event of its entry, which a restarted node never sees
+    /// again for an entry it already holds; a later sync that brings no new
+    /// entries then fetches nothing, and the content stays missing while its
+    /// writer is online. A recorded gap is fetched by the redrive after each
+    /// successful sync and by the missing-content retry. Errors leave the
+    /// gaps unrecorded and are logged: they do not stop the sync.
+    async fn record_stored_gaps(&mut self, namespace: NamespaceId) {
+        let policy = match self.sync.get_download_policy(namespace).await {
+            Ok(policy) => policy,
+            Err(err) => {
+                warn!(namespace = %namespace.fmt_short(), ?err, "reading the download policy to find missing content");
+                return;
+            }
+        };
+        let (tx, mut rx) = irpc::channel::mpsc::channel(64);
+        if let Err(err) = self
+            .sync
+            .get_many(namespace, crate::store::Query::all().into(), tx)
+            .await
+        {
+            warn!(namespace = %namespace.fmt_short(), ?err, "listing entries to find missing content");
+            return;
+        }
+        let mut gaps = 0usize;
+        loop {
+            let entry = match rx.recv().await {
+                Ok(Some(Ok(entry))) => entry,
+                Ok(None) => break,
+                Ok(Some(Err(err))) => {
+                    warn!(namespace = %namespace.fmt_short(), ?err, "listing entries to find missing content");
+                    break;
+                }
+                Err(err) => {
+                    warn!(namespace = %namespace.fmt_short(), ?err, "listing entries to find missing content");
+                    break;
+                }
+            };
+            // A deletion tombstone has no content to fetch.
+            if entry.content_len() == 0 {
+                continue;
+            }
+            let hash = entry.content_hash();
+            match self.bao_store.status(hash).await {
+                Ok(BlobStatus::Complete { .. }) => continue,
+                Ok(_) => {}
+                Err(err) => {
+                    debug!(%hash, ?err, "content status of a stored entry");
+                    continue;
+                }
+            }
+            if policy.matches(entry.entry()) {
+                self.missing_hashes.insert(hash, namespace);
+            } else {
+                self.policy_missing.insert(hash, namespace);
+            }
+            gaps += 1;
+        }
+        if gaps > 0 {
+            debug!(namespace = %namespace.fmt_short(), gaps, "stored entries with missing content");
+        }
     }
 
     async fn leave(
