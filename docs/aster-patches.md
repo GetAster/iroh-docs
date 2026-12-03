@@ -23,9 +23,9 @@ Historical and current tag schemes in this repository:
 |---|---|
 | Upstream base | `v0.101.0` |
 | Integration branch | `upgrade/iroh-docs-v0.101` (a historical per-minor name; the next upstream base gets `upgrade/iroh-docs-v<upstream version>`) |
-| Tag | `aster-iroh-docs-v0.101.1038-p4` (`aster-iroh-docs-v0.101.1038` is the previous pin) |
-| Pinned commit | `4e6b3d9b993000c0c79bdef927bc37a788c41a8f` |
-| Crate version | 0.101.1038 (workspace spec `iroh-docs = "0.101.1038"`) |
+| Tag | `aster-iroh-docs-v0.101.1039` (`aster-iroh-docs-v0.101.1038-p4` is the previous pin) |
+| Pinned commit | `ba324fbb5e567566450c425fd01311bf5627401c` |
+| Crate version | 0.101.1039 (workspace spec `iroh-docs = "0.101.1039"`) |
 | Source repository | `https://forge.emrul.dev/Aster/iroh-docs.git` |
 
 The fork's own `[patch.crates-io]` (row 9, last re-pinned in 0.101.1037) pins iroh `b010df8a65` (1.5.1001, `aster-iroh-v1.5.1001`), noq `819373faf` (1.5.1001, `aster-noq-v1.5.1001`), iroh-blobs `ed663eaf` (0.105.1001, `aster-iroh-blobs-v0.105.1001`), iroh-gossip `a7a8c52b` (0.103.1001, `aster-iroh-gossip-v0.103.1001`) and iroh-util `e83da6f8` (0.7.1001, `aster-iroh-util-v0.7.1001-p2`). The upstream base stays `v0.101.0`: no newer iroh-docs release. iroh-docs moved to irpc 1.0 in 0.101.1037 (one irpc in the graph, shared with iroh-blobs 0.105). (Ledger drift fixed in this edit: the bootstrap pin line named `34b90850`, the 0.101.1035-p1 pin, although `d5b773dc` (0.101.1036) was current.)
@@ -204,7 +204,15 @@ Before the current branch model, fork `main` mirrored upstream `main` and was re
 
 ## History
 
-### 0.101.1038-p4: re-pin onto iroh 1.5.1003-p1 (2026-12-03), current
+### 0.101.1039: restart-content and engine-shutdown fixes (2026-12-03), current
+
+| Upstream base | Tag | Pinned commit | Branch |
+|---|---|---|---|
+| `v0.101.0` | `aster-iroh-docs-v0.101.1039` | `ba324fbb5e567566450c425fd01311bf5627401c` | `upgrade/iroh-docs-v0.101` |
+
+- **0.101.1039** (`ba324fbb`): `fix/restart-missing-content` (`35c95a16`, `-x`) records the stored entries whose content is missing when a namespace starts syncing (`missing_hashes` was memory-only, so a restarted replica never re-fetched; aster's `docs_content_repair` test fails without it) and `fix/engine-shutdown-ends-downloads` (`0906997`, `-x`, stacked) makes `LiveActor::shutdown` abort and join download tasks, call `downloader.shutdown()`, and makes `Engine::shutdown` idempotent. Requires iroh-blobs 0.105.1002 (the downloader-shutdown fix). Full suite `--all-features` 149 + 7 + 1 + 1 green.
+
+### 0.101.1038-p4: re-pin onto iroh 1.5.1003-p1 (2026-12-03)
 
 | Upstream base | Tag | Pinned commit | Branch |
 |---|---|---|---|
