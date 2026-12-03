@@ -23,8 +23,8 @@ Historical and current tag schemes in this repository:
 |---|---|
 | Upstream base | `v0.101.0` |
 | Integration branch | `upgrade/iroh-docs-v0.101` (a historical per-minor name; the next upstream base gets `upgrade/iroh-docs-v<upstream version>`) |
-| Tag | `aster-iroh-docs-v0.101.1038-p2` (`aster-iroh-docs-v0.101.1038` is the previous pin) |
-| Pinned commit | `d026b5a44f3cf51d3a171c3d5445863f0b2bd198` |
+| Tag | `aster-iroh-docs-v0.101.1038-p3` (`aster-iroh-docs-v0.101.1038` is the previous pin) |
+| Pinned commit | `6fd3b49ed689ae2b9bf0a489c3495f460ec8ca0c` |
 | Crate version | 0.101.1038 (workspace spec `iroh-docs = "0.101.1038"`) |
 | Source repository | `https://forge.emrul.dev/Aster/iroh-docs.git` |
 
@@ -204,7 +204,7 @@ Before the current branch model, fork `main` mirrored upstream `main` and was re
 
 ### 0.101.1038-p2: re-pin onto iroh 1.5.1003 (2026-12-03), current
 
-- **p2** (`d026b5a4`): re-pin only, to iroh `cedd2e0f` (1.5.1003) and noq `1c5f80cf` (1.5.1002) — the 2026-12-03 ring-removal wave (defaults on aws-lc-rs). No source change; suite green on the re-pinned stack. Consumer-trial caveat: the tag is suite-qualified, not consumer-trial-qualified (see the iroh fork's 1.5.1003 entry).
+- **p3** (`6fd3b49e`): re-pin only, to iroh `cedd2e0f` (1.5.1003) and noq `1c5f80cf` (1.5.1002) — the 2026-12-03 ring-removal wave (defaults on aws-lc-rs). No source change; suite green on the re-pinned stack. Consumer-trial caveat: the tag is suite-qualified, not consumer-trial-qualified (see the iroh fork's 1.5.1003 entry).
 
 ### 0.101.1038 (2026-12-02)
 
