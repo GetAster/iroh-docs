@@ -842,7 +842,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ccc2776f0c61eca1ca32528f85548abd1a4be8fb53d1b21c013e4f18da1e7090"
 dependencies = [
  "data-encoding",
- "syn 2.0.117",
+ "syn 1.0.109",
 ]
 
 [[package]]
@@ -1795,8 +1795,8 @@ dependencies = [
  "n0-watcher",
  "netwatch",
  "noq",
- "noq-proto",
- "noq-udp",
+ "noq-proto 1.6.0",
+ "noq-udp 1.6.0",
  "papaya",
  "pin-project",
  "portable-atomic",
@@ -1841,7 +1841,7 @@ dependencies = [
 [[package]]
 name = "iroh-blobs"
 version = "0.105.1001"
-source = "git+https://forge.emrul.dev/Aster/iroh-blobs.git?rev=ed663eafa27d2980c0c467c04b6f3d381d7fa5f5#ed663eafa27d2980c0c467c04b6f3d381d7fa5f5"
+source = "git+https://forge.emrul.dev/Aster/iroh-blobs.git?rev=e3ba61075a9d79ede0ab3ddce5bc3d896c30d533#e3ba61075a9d79ede0ab3ddce5bc3d896c30d533"
 dependencies = [
  "bao-tree",
  "bytes",
@@ -1951,7 +1951,7 @@ dependencies = [
 [[package]]
 name = "iroh-gossip"
 version = "0.103.1001"
-source = "git+https://forge.emrul.dev/Aster/iroh-gossip.git?rev=a7a8c52b681d995402b5a1d39d5d29c16df2f0e2#a7a8c52b681d995402b5a1d39d5d29c16df2f0e2"
+source = "git+https://forge.emrul.dev/Aster/iroh-gossip.git?rev=bb4cb21148bc6f517fef5724824c3ab05f45661f#bb4cb21148bc6f517fef5724824c3ab05f45661f"
 dependencies = [
  "blake3",
  "bytes",
@@ -2045,7 +2045,7 @@ dependencies = [
  "n0-error",
  "n0-future",
  "noq",
- "noq-proto",
+ "noq-proto 1.6.0",
  "num_enum",
  "percent-encoding",
  "pin-project",
@@ -2095,7 +2095,7 @@ dependencies = [
 [[package]]
 name = "iroh-util"
 version = "0.7.1001"
-source = "git+https://forge.emrul.dev/Aster/iroh-util.git?rev=e83da6f8605adf071a6a846a0d804fb418b606a6#e83da6f8605adf071a6a846a0d804fb418b606a6"
+source = "git+https://forge.emrul.dev/Aster/iroh-util.git?rev=1a1ccb974f93a0028a6ba6102ddac115e6a38521#1a1ccb974f93a0028a6ba6102ddac115e6a38521"
 dependencies = [
  "derive_more",
  "iroh",
@@ -2592,7 +2592,7 @@ dependencies = [
  "netlink-packet-route",
  "netlink-proto",
  "netlink-sys",
- "noq-udp",
+ "noq-udp 1.6.0",
  "objc2-core-foundation",
  "objc2-system-configuration",
  "pin-project-lite",
@@ -2619,15 +2619,14 @@ dependencies = [
 
 [[package]]
 name = "noq"
-version = "1.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "916613ad7057fd36e8a120f720b61c72e3680b78e7be614c09a89149129833b6"
+version = "1.5.1002"
+source = "git+https://forge.emrul.dev/Aster/noq.git?rev=1c5f80cf6761a9210c60942f6d996a7eae351cee#1c5f80cf6761a9210c60942f6d996a7eae351cee"
 dependencies = [
  "bytes",
  "cfg_aliases",
  "derive_more",
- "noq-proto",
- "noq-udp",
+ "noq-proto 1.5.1002",
+ "noq-udp 1.5.1002",
  "pin-project-lite",
  "rustc-hash",
  "rustls",
@@ -2641,9 +2640,8 @@ dependencies = [
 
 [[package]]
 name = "noq-proto"
-version = "1.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "caa60875afd25ee7507525f76707a88aa2c2d05a0da0bd06f53d82317847450a"
+version = "1.5.1002"
+source = "git+https://forge.emrul.dev/Aster/noq.git?rev=1c5f80cf6761a9210c60942f6d996a7eae351cee#1c5f80cf6761a9210c60942f6d996a7eae351cee"
 dependencies = [
  "aes-gcm",
  "aws-lc-rs",
@@ -2662,10 +2660,46 @@ dependencies = [
  "rustls-pki-types",
  "rustls-platform-verifier",
  "slab",
+ "sorted-index-buffer",
  "thiserror 2.0.18",
  "tinyvec",
  "tracing",
  "web-time",
+]
+
+[[package]]
+name = "noq-proto"
+version = "1.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "caa60875afd25ee7507525f76707a88aa2c2d05a0da0bd06f53d82317847450a"
+dependencies = [
+ "bytes",
+ "derive_more",
+ "enum-assoc",
+ "getrandom 0.4.2",
+ "identity-hash",
+ "lru-slab",
+ "rand 0.10.4",
+ "rand_pcg",
+ "rustc-hash",
+ "rustls-pki-types",
+ "slab",
+ "thiserror 2.0.18",
+ "tinyvec",
+ "tracing",
+ "web-time",
+]
+
+[[package]]
+name = "noq-udp"
+version = "1.5.1002"
+source = "git+https://forge.emrul.dev/Aster/noq.git?rev=1c5f80cf6761a9210c60942f6d996a7eae351cee#1c5f80cf6761a9210c60942f6d996a7eae351cee"
+dependencies = [
+ "cfg_aliases",
+ "libc",
+ "socket2",
+ "tracing",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -3948,6 +3982,12 @@ dependencies = [
  "libc",
  "windows-sys 0.61.2",
 ]
+
+[[package]]
+name = "sorted-index-buffer"
+version = "0.2.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ea06cc588e43c632923a55450401b8f25e628131571d4e1baea1bdfdb2b5ed06"
 
 [[package]]
 name = "spez"
@@ -5526,18 +5566,3 @@ name = "zmij"
 version = "1.0.21"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b8848ee67ecc8aedbaf3e4122217aff892639231befc6a1b58d29fff4c2cabaa"
-
-[[patch.unused]]
-name = "noq"
-version = "1.5.1001"
-source = "git+https://forge.emrul.dev/Aster/noq.git?rev=819373fafcd4a21aaf5a81352224218caa462b44#819373fafcd4a21aaf5a81352224218caa462b44"
-
-[[patch.unused]]
-name = "noq-proto"
-version = "1.5.1001"
-source = "git+https://forge.emrul.dev/Aster/noq.git?rev=819373fafcd4a21aaf5a81352224218caa462b44#819373fafcd4a21aaf5a81352224218caa462b44"
-
-[[patch.unused]]
-name = "noq-udp"
-version = "1.5.1001"
-source = "git+https://forge.emrul.dev/Aster/noq.git?rev=819373fafcd4a21aaf5a81352224218caa462b44#819373fafcd4a21aaf5a81352224218caa462b44"
