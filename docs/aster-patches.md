@@ -23,8 +23,8 @@ Historical and current tag schemes in this repository:
 |---|---|
 | Upstream base | `v0.101.0` |
 | Integration branch | `upgrade/iroh-docs-v0.101` (a historical per-minor name; the next upstream base gets `upgrade/iroh-docs-v<upstream version>`) |
-| Tag | `aster-iroh-docs-v0.101.1039` (`aster-iroh-docs-v0.101.1038-p4` is the previous pin) |
-| Pinned commit | `ba324fbb5e567566450c425fd01311bf5627401c` |
+| Tag | `aster-iroh-docs-v0.101.1039-p1` (previous pin `aster-iroh-docs-v0.101.1039`) |
+| Pinned commit | `f8f2e1eea110fb8756623b08cabc1cc904085ac1` |
 | Crate version | 0.101.1039 (workspace spec `iroh-docs = "0.101.1039"`) |
 | Source repository | `https://forge.emrul.dev/Aster/iroh-docs.git` |
 
@@ -34,10 +34,12 @@ The fork's own `[patch.crates-io]` (row 9, last re-pinned in 0.101.1037) pins ir
 
 **Re-pin 2026-12-03 (`aster-iroh-docs-v0.101.1038-p4`, `6fd3b49e`), supersedes the pin above:** the fork's `[patch.crates-io]` and lock name iroh `cedd2e0f` (Aster iroh 1.5.1003, tag `aster-iroh-v1.5.1003`), noq `1c5f80cf` (Aster noq 1.5.1002, tag `aster-noq-v1.5.1002`), iroh-blobs `0d205eaa`, iroh-gossip `61ad7b18` and iroh-util `c287ae35` — the ring-removal wave (defaults on aws-lc-rs). No version change; no source change. `fork_compat` green on it (no crates.io iroh or noq copies in the lock).
 
+**Current re-pin (2026-12-05).** The branch updates the patch block and lock for Iroh, Noq, iroh-util, iroh-gossip and iroh-blobs. It uses Iroh 1.6.1001 (`354306a447`) and Noq 1.6.1001 (`1f3a09c4a`). The crate version and published source are unchanged. The locked all-features suite passed on macOS 15.5.
+
 Bootstrap pin line for source-tree builds (consumers install a versioned Aster SDK release instead and must not copy this):
 
 ```toml
-iroh-docs = { git = "https://forge.emrul.dev/Aster/iroh-docs.git", rev = "013ef462322237fb1245a3c4aeb1d1e4096081fc" }
+iroh-docs = { git = "https://forge.emrul.dev/Aster/iroh-docs.git", rev = "f8f2e1eea110fb8756623b08cabc1cc904085ac1" }
 ```
 
 iroh-docs is the fork that exercises all the others together (iroh, noq, iroh-blobs, iroh-gossip, iroh-util). Its suite runs whenever any of them is re-pinned; see "Porting to a new upstream release".
@@ -204,7 +206,11 @@ Before the current branch model, fork `main` mirrored upstream `main` and was re
 
 ## History
 
-### 0.101.1039: restart-content and engine-shutdown fixes (2026-12-03), current
+### 0.101.1039-p1 (2026-12-05), current
+
+Re-pin `f8f2e1eea1` to the Iroh and Noq 1.6 wave. Only the standalone patch block and lock changed.
+
+### 0.101.1039: restart-content and engine-shutdown fixes (2026-12-03)
 
 | Upstream base | Tag | Pinned commit | Branch |
 |---|---|---|---|
