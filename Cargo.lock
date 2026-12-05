@@ -842,7 +842,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ccc2776f0c61eca1ca32528f85548abd1a4be8fb53d1b21c013e4f18da1e7090"
 dependencies = [
  "data-encoding",
- "syn 2.0.117",
+ "syn 1.0.109",
 ]
 
 [[package]]
@@ -1105,9 +1105,9 @@ checksum = "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
 
 [[package]]
 name = "form_urlencoded"
-version = "1.2.2"
+version = "1.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cb4cb245038516f5f85277875cdaa4f7d2c9a0fa0468de06ed190163b1581fcf"
+checksum = "afa489199eaffb1211795df1c6236ce1ad0d41a6fa45250add73e3b02420f06e"
 dependencies = [
  "percent-encoding",
 ]
@@ -1770,8 +1770,8 @@ checksum = "d98f6fed1fde3f8c21bc40a1abb88dd75e67924f9cffc3ef95607bad8017f8e2"
 
 [[package]]
 name = "iroh"
-version = "1.5.1003"
-source = "git+https://forge.emrul.dev/Aster/iroh.git?rev=e3d62a07059bf81fb7f276a9ad362a4eb1b8911c#e3d62a07059bf81fb7f276a9ad362a4eb1b8911c"
+version = "1.6.1001"
+source = "git+https://forge.emrul.dev/Aster/iroh.git?rev=354306a447c2c9ffef3928f447ec84790a2ad6d0#354306a447c2c9ffef3928f447ec84790a2ad6d0"
 dependencies = [
  "axum",
  "backon",
@@ -1821,8 +1821,8 @@ dependencies = [
 
 [[package]]
 name = "iroh-base"
-version = "1.5.1003"
-source = "git+https://forge.emrul.dev/Aster/iroh.git?rev=e3d62a07059bf81fb7f276a9ad362a4eb1b8911c#e3d62a07059bf81fb7f276a9ad362a4eb1b8911c"
+version = "1.6.1001"
+source = "git+https://forge.emrul.dev/Aster/iroh.git?rev=354306a447c2c9ffef3928f447ec84790a2ad6d0#354306a447c2c9ffef3928f447ec84790a2ad6d0"
 dependencies = [
  "curve25519-dalek",
  "data-encoding",
@@ -1841,7 +1841,7 @@ dependencies = [
 [[package]]
 name = "iroh-blobs"
 version = "0.105.1002"
-source = "git+https://forge.emrul.dev/Aster/iroh-blobs.git?rev=8433aefd3268e1cb5333f3ff4ed61fbbc8834e61#8433aefd3268e1cb5333f3ff4ed61fbbc8834e61"
+source = "git+https://forge.emrul.dev/Aster/iroh-blobs.git?rev=9d44923c0ef5e69a0b6afbd3b3e698dde301cc54#9d44923c0ef5e69a0b6afbd3b3e698dde301cc54"
 dependencies = [
  "bao-tree",
  "bytes",
@@ -1881,8 +1881,8 @@ dependencies = [
 
 [[package]]
 name = "iroh-dns"
-version = "1.5.1003"
-source = "git+https://forge.emrul.dev/Aster/iroh.git?rev=e3d62a07059bf81fb7f276a9ad362a4eb1b8911c#e3d62a07059bf81fb7f276a9ad362a4eb1b8911c"
+version = "1.6.1001"
+source = "git+https://forge.emrul.dev/Aster/iroh.git?rev=354306a447c2c9ffef3928f447ec84790a2ad6d0#354306a447c2c9ffef3928f447ec84790a2ad6d0"
 dependencies = [
  "arc-swap",
  "cfg_aliases",
@@ -1951,7 +1951,7 @@ dependencies = [
 [[package]]
 name = "iroh-gossip"
 version = "0.103.1001"
-source = "git+https://forge.emrul.dev/Aster/iroh-gossip.git?rev=bb4cb21148bc6f517fef5724824c3ab05f45661f#bb4cb21148bc6f517fef5724824c3ab05f45661f"
+source = "git+https://forge.emrul.dev/Aster/iroh-gossip.git?rev=6888eb3e7b97e5e7d8a7ecddcc6eaaffa676e083#6888eb3e7b97e5e7d8a7ecddcc6eaaffa676e083"
 dependencies = [
  "blake3",
  "bytes",
@@ -2023,8 +2023,8 @@ dependencies = [
 
 [[package]]
 name = "iroh-relay"
-version = "1.5.1003"
-source = "git+https://forge.emrul.dev/Aster/iroh.git?rev=e3d62a07059bf81fb7f276a9ad362a4eb1b8911c#e3d62a07059bf81fb7f276a9ad362a4eb1b8911c"
+version = "1.6.1001"
+source = "git+https://forge.emrul.dev/Aster/iroh.git?rev=354306a447c2c9ffef3928f447ec84790a2ad6d0#354306a447c2c9ffef3928f447ec84790a2ad6d0"
 dependencies = [
  "blake3",
  "bytes",
@@ -2095,7 +2095,7 @@ dependencies = [
 [[package]]
 name = "iroh-util"
 version = "0.7.1001"
-source = "git+https://forge.emrul.dev/Aster/iroh-util.git?rev=1a1ccb974f93a0028a6ba6102ddac115e6a38521#1a1ccb974f93a0028a6ba6102ddac115e6a38521"
+source = "git+https://forge.emrul.dev/Aster/iroh-util.git?rev=2eaaf95b636d5ba4537a0472f295551e8b5791d3#2eaaf95b636d5ba4537a0472f295551e8b5791d3"
 dependencies = [
  "derive_more",
  "iroh",
@@ -2472,13 +2472,14 @@ dependencies = [
 
 [[package]]
 name = "n0-watcher"
-version = "1.0.0"
+version = "1.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bbc618745ad0b7414b149d0517ad8b5573b2fb4d4e2717add3d2446ce1fdd826"
+checksum = "64bf1ecb076a87e0e3f5edcf726e7d29e788c273bb0161ba30666b53f085906c"
 dependencies = [
  "derive_more",
  "n0-error",
  "n0-future",
+ "slotmap",
 ]
 
 [[package]]
@@ -2501,9 +2502,9 @@ dependencies = [
 
 [[package]]
 name = "netdev"
-version = "0.47.0"
+version = "0.48.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "98a4d13f8061600697d721c5fd45262aba533a7d4a7670e7c64fd02d68e4a9fb"
+checksum = "f5d2d03a8549713c9017d647eeb25c7e472c3fdb5ee35da3c2060c1b604b8ae8"
 dependencies = [
  "block2",
  "dispatch2",
@@ -2572,9 +2573,9 @@ dependencies = [
 
 [[package]]
 name = "netwatch"
-version = "0.20.2"
+version = "0.20.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2acf7a1ca9205d7c1fc9a1595193a8cbaa7537b4a07dca93c6ae3de7c8d0e597"
+checksum = "e3e277344dc7e07c1e91ed254bf5cbc944feb2ab523caa9a7067de21ac6a0c18"
 dependencies = [
  "atomic-waker",
  "bytes",
@@ -2619,8 +2620,8 @@ dependencies = [
 
 [[package]]
 name = "noq"
-version = "1.5.1003"
-source = "git+https://forge.emrul.dev/Aster/noq.git?rev=c61de27d93256fff66c12918acabdb18f64391dc#c61de27d93256fff66c12918acabdb18f64391dc"
+version = "1.6.1001"
+source = "git+https://forge.emrul.dev/Aster/noq.git?rev=1f3a09c4aa4c5624829115726089776e73760d0a#1f3a09c4aa4c5624829115726089776e73760d0a"
 dependencies = [
  "bytes",
  "cfg_aliases",
@@ -2640,8 +2641,8 @@ dependencies = [
 
 [[package]]
 name = "noq-proto"
-version = "1.5.1003"
-source = "git+https://forge.emrul.dev/Aster/noq.git?rev=c61de27d93256fff66c12918acabdb18f64391dc#c61de27d93256fff66c12918acabdb18f64391dc"
+version = "1.6.1001"
+source = "git+https://forge.emrul.dev/Aster/noq.git?rev=1f3a09c4aa4c5624829115726089776e73760d0a#1f3a09c4aa4c5624829115726089776e73760d0a"
 dependencies = [
  "aes-gcm",
  "aws-lc-rs",
@@ -2660,7 +2661,6 @@ dependencies = [
  "rustls-pki-types",
  "rustls-platform-verifier",
  "slab",
- "sorted-index-buffer",
  "thiserror 2.0.18",
  "tinyvec",
  "tracing",
@@ -2669,8 +2669,8 @@ dependencies = [
 
 [[package]]
 name = "noq-udp"
-version = "1.5.1003"
-source = "git+https://forge.emrul.dev/Aster/noq.git?rev=c61de27d93256fff66c12918acabdb18f64391dc#c61de27d93256fff66c12918acabdb18f64391dc"
+version = "1.6.1001"
+source = "git+https://forge.emrul.dev/Aster/noq.git?rev=1f3a09c4aa4c5624829115726089776e73760d0a#1f3a09c4aa4c5624829115726089776e73760d0a"
 dependencies = [
  "cfg_aliases",
  "libc",
@@ -3020,9 +3020,9 @@ dependencies = [
 
 [[package]]
 name = "portmapper"
-version = "0.20.2"
+version = "0.20.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d36ce759df600731dd2511cd2d640bd551086b2f7b68bceb9bbcfd8c7ff86053"
+checksum = "22ed50a148a024a1a11b0e3162ac9ddb5fd540fa43f6cc67ec21fb698dbb154a"
 dependencies = [
  "bytes",
  "derive_more",
@@ -3600,9 +3600,9 @@ checksum = "f87165f0995f63a9fbeea62b64d10b4d9d8e78ec6d7d51fb2125fda7bb36788f"
 
 [[package]]
 name = "rustls-webpki"
-version = "0.103.15"
+version = "0.103.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f3c3cf1d8b1e7d4927e2d154c3fcb02979afb9939629c62cd9048d4f07b60ac2"
+checksum = "e3a0760a887c14823fca5a1c970b01d47c328c696c0c64829d1df50e8f853fd5"
 dependencies = [
  "aws-lc-rs",
  "ring",
@@ -3929,6 +3929,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
 
 [[package]]
+name = "slotmap"
+version = "1.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bdd58c3c93c3d278ca835519292445cb4b0d4dc59ccfdf7ceadaab3f8aeb4038"
+dependencies = [
+ "version_check",
+]
+
+[[package]]
 name = "smallvec"
 version = "1.15.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3946,12 +3955,6 @@ dependencies = [
  "libc",
  "windows-sys 0.61.2",
 ]
-
-[[package]]
-name = "sorted-index-buffer"
-version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ea06cc588e43c632923a55450401b8f25e628131571d4e1baea1bdfdb2b5ed06"
 
 [[package]]
 name = "spez"
@@ -4157,7 +4160,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.4.2",
+ "getrandom 0.3.4",
  "once_cell",
  "rustix",
  "windows-sys 0.61.2",
@@ -4341,27 +4344,30 @@ dependencies = [
 
 [[package]]
 name = "tokio-rustls-acme"
-version = "0.10.0"
+version = "0.11.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "14303ebe76ff697adc251341c800c56e7a6a15c53dcd6e45986dbc291e2ae9a4"
+checksum = "e2e2a210c9601ec39aded15a23beba9b2a7be8a41b6615798a20892cac3562e8"
 dependencies = [
  "async-trait",
  "aws-lc-rs",
  "base64 0.23.1",
- "futures",
- "log",
+ "futures-core",
+ "n0-future",
  "num-bigint",
  "pem 4.0.0",
- "proc-macro2",
  "rcgen",
  "reqwest",
  "rustls",
+ "rustls-webpki",
  "serde",
  "serde_json",
+ "tempfile",
  "thiserror 2.0.18",
  "time",
  "tokio",
  "tokio-rustls",
+ "tracing",
+ "url",
  "webpki-roots",
  "x509-parser",
 ]
@@ -4656,9 +4662,9 @@ checksum = "8ecb6da28b8a351d773b68d5825ac39017e680750f980f3a1a85cd8dd28a47c1"
 
 [[package]]
 name = "url"
-version = "2.5.8"
+version = "2.5.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ff67a8a4397373c3ef660812acab3268222035010ab8680ec4215f38ba3d0eed"
+checksum = "f00cd2407bb42c0ef17be88d4cf020f5cceffd121665bac9b8b9493a369b3b1a"
 dependencies = [
  "form_urlencoded",
  "idna",
@@ -4895,9 +4901,9 @@ dependencies = [
 
 [[package]]
 name = "webpki-roots"
-version = "1.0.7"
+version = "1.0.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "52f5ee44c96cf55f1b349600768e3ece3a8f26010c05265ab73f945bb1a2eb9d"
+checksum = "7265c9301c16a8711c992c2d8da90ee77ef54b1ed51482d6dfeb00dc756b1297"
 dependencies = [
  "rustls-pki-types",
 ]
