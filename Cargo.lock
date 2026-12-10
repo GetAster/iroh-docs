@@ -842,7 +842,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ccc2776f0c61eca1ca32528f85548abd1a4be8fb53d1b21c013e4f18da1e7090"
 dependencies = [
  "data-encoding",
- "syn 1.0.109",
+ "syn 2.0.117",
 ]
 
 [[package]]
@@ -1770,8 +1770,8 @@ checksum = "d98f6fed1fde3f8c21bc40a1abb88dd75e67924f9cffc3ef95607bad8017f8e2"
 
 [[package]]
 name = "iroh"
-version = "1.6.1001"
-source = "git+https://forge.emrul.dev/Aster/iroh.git?rev=354306a447c2c9ffef3928f447ec84790a2ad6d0#354306a447c2c9ffef3928f447ec84790a2ad6d0"
+version = "1.6.1002"
+source = "git+https://forge.emrul.dev/Aster/iroh.git?rev=5cef492d14fc79f52451ea0018f0e28f36ad69c5#5cef492d14fc79f52451ea0018f0e28f36ad69c5"
 dependencies = [
  "axum",
  "backon",
@@ -1821,8 +1821,8 @@ dependencies = [
 
 [[package]]
 name = "iroh-base"
-version = "1.6.1001"
-source = "git+https://forge.emrul.dev/Aster/iroh.git?rev=354306a447c2c9ffef3928f447ec84790a2ad6d0#354306a447c2c9ffef3928f447ec84790a2ad6d0"
+version = "1.6.1002"
+source = "git+https://forge.emrul.dev/Aster/iroh.git?rev=5cef492d14fc79f52451ea0018f0e28f36ad69c5#5cef492d14fc79f52451ea0018f0e28f36ad69c5"
 dependencies = [
  "curve25519-dalek",
  "data-encoding",
@@ -1841,7 +1841,7 @@ dependencies = [
 [[package]]
 name = "iroh-blobs"
 version = "0.105.1002"
-source = "git+https://forge.emrul.dev/Aster/iroh-blobs.git?rev=9d44923c0ef5e69a0b6afbd3b3e698dde301cc54#9d44923c0ef5e69a0b6afbd3b3e698dde301cc54"
+source = "git+https://forge.emrul.dev/Aster/iroh-blobs.git?rev=ad43b7378bcbd5b18d8ab69a90b95e2403f687b6#ad43b7378bcbd5b18d8ab69a90b95e2403f687b6"
 dependencies = [
  "bao-tree",
  "bytes",
@@ -1881,8 +1881,8 @@ dependencies = [
 
 [[package]]
 name = "iroh-dns"
-version = "1.6.1001"
-source = "git+https://forge.emrul.dev/Aster/iroh.git?rev=354306a447c2c9ffef3928f447ec84790a2ad6d0#354306a447c2c9ffef3928f447ec84790a2ad6d0"
+version = "1.6.1002"
+source = "git+https://forge.emrul.dev/Aster/iroh.git?rev=5cef492d14fc79f52451ea0018f0e28f36ad69c5#5cef492d14fc79f52451ea0018f0e28f36ad69c5"
 dependencies = [
  "arc-swap",
  "cfg_aliases",
@@ -1951,7 +1951,7 @@ dependencies = [
 [[package]]
 name = "iroh-gossip"
 version = "0.103.1001"
-source = "git+https://forge.emrul.dev/Aster/iroh-gossip.git?rev=6888eb3e7b97e5e7d8a7ecddcc6eaaffa676e083#6888eb3e7b97e5e7d8a7ecddcc6eaaffa676e083"
+source = "git+https://forge.emrul.dev/Aster/iroh-gossip.git?rev=769cc3379dc054c9e9dbc5524ad2519c08418c0c#769cc3379dc054c9e9dbc5524ad2519c08418c0c"
 dependencies = [
  "blake3",
  "bytes",
@@ -2023,8 +2023,8 @@ dependencies = [
 
 [[package]]
 name = "iroh-relay"
-version = "1.6.1001"
-source = "git+https://forge.emrul.dev/Aster/iroh.git?rev=354306a447c2c9ffef3928f447ec84790a2ad6d0#354306a447c2c9ffef3928f447ec84790a2ad6d0"
+version = "1.6.1002"
+source = "git+https://forge.emrul.dev/Aster/iroh.git?rev=5cef492d14fc79f52451ea0018f0e28f36ad69c5#5cef492d14fc79f52451ea0018f0e28f36ad69c5"
 dependencies = [
  "blake3",
  "bytes",
@@ -2095,7 +2095,7 @@ dependencies = [
 [[package]]
 name = "iroh-util"
 version = "0.7.1001"
-source = "git+https://forge.emrul.dev/Aster/iroh-util.git?rev=2eaaf95b636d5ba4537a0472f295551e8b5791d3#2eaaf95b636d5ba4537a0472f295551e8b5791d3"
+source = "git+https://forge.emrul.dev/Aster/iroh-util.git?rev=1aa8e5b3863c4ada9be21eb0d11644c61a3970f8#1aa8e5b3863c4ada9be21eb0d11644c61a3970f8"
 dependencies = [
  "derive_more",
  "iroh",
@@ -2620,8 +2620,8 @@ dependencies = [
 
 [[package]]
 name = "noq"
-version = "1.6.1001"
-source = "git+https://forge.emrul.dev/Aster/noq.git?rev=1f3a09c4aa4c5624829115726089776e73760d0a#1f3a09c4aa4c5624829115726089776e73760d0a"
+version = "1.6.1002"
+source = "git+https://forge.emrul.dev/Aster/noq.git?rev=ce683fc179f59a89103df4ff74fc383ca7f55a23#ce683fc179f59a89103df4ff74fc383ca7f55a23"
 dependencies = [
  "bytes",
  "cfg_aliases",
@@ -2641,8 +2641,8 @@ dependencies = [
 
 [[package]]
 name = "noq-proto"
-version = "1.6.1001"
-source = "git+https://forge.emrul.dev/Aster/noq.git?rev=1f3a09c4aa4c5624829115726089776e73760d0a#1f3a09c4aa4c5624829115726089776e73760d0a"
+version = "1.6.1002"
+source = "git+https://forge.emrul.dev/Aster/noq.git?rev=ce683fc179f59a89103df4ff74fc383ca7f55a23#ce683fc179f59a89103df4ff74fc383ca7f55a23"
 dependencies = [
  "aes-gcm",
  "aws-lc-rs",
@@ -2669,8 +2669,8 @@ dependencies = [
 
 [[package]]
 name = "noq-udp"
-version = "1.6.1001"
-source = "git+https://forge.emrul.dev/Aster/noq.git?rev=1f3a09c4aa4c5624829115726089776e73760d0a#1f3a09c4aa4c5624829115726089776e73760d0a"
+version = "1.6.1002"
+source = "git+https://forge.emrul.dev/Aster/noq.git?rev=ce683fc179f59a89103df4ff74fc383ca7f55a23#ce683fc179f59a89103df4ff74fc383ca7f55a23"
 dependencies = [
  "cfg_aliases",
  "libc",
@@ -4160,7 +4160,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.3.4",
+ "getrandom 0.4.2",
  "once_cell",
  "rustix",
  "windows-sys 0.61.2",
