@@ -103,12 +103,12 @@ cfg_aliases = "0.2.1"
 
 # Pin to Aster rc1 forks. The fork main branches mirror upstream main.
 [patch.crates-io]
-iroh = { git = "https://forge.emrul.dev/Aster/iroh.git", rev = "74f41d088a07ede8b352c0581ef85487c5ae933e" }
-iroh-base = { git = "https://forge.emrul.dev/Aster/iroh.git", rev = "74f41d088a07ede8b352c0581ef85487c5ae933e" }
-iroh-relay = { git = "https://forge.emrul.dev/Aster/iroh.git", rev = "74f41d088a07ede8b352c0581ef85487c5ae933e" }
-iroh-blobs = { git = "https://forge.emrul.dev/Aster/iroh-blobs.git", rev = "cae5466dda35aea913f501432c72c1e5acd686ad" }
-noq = { git = "https://forge.emrul.dev/Aster/noq.git", rev = "7f499557a8e2f5f44e306e888bb2b850c1e023d5" }
-noq-udp = { git = "https://forge.emrul.dev/Aster/noq.git", rev = "7f499557a8e2f5f44e306e888bb2b850c1e023d5" }
-noq-proto = { git = "https://forge.emrul.dev/Aster/noq.git", rev = "7f499557a8e2f5f44e306e888bb2b850c1e023d5" }
-iroh-gossip = { git = "https://forge.emrul.dev/Aster/iroh-gossip.git", rev = "6852c928126a0ac1d27dfa671f27742171d2c724" }
-iroh-util = { git = "https://forge.emrul.dev/Aster/iroh-util.git", rev = "0e701b4f71993e5ae083687a408047dc2803b2fb" }
+iroh = { git = "https://forge.emrul.dev/Aster/iroh.git", rev = "e0ee9db02fa8ba3e88f681d518df744612b2ebd4" }
+iroh-base = { git = "https://forge.emrul.dev/Aster/iroh.git", rev = "e0ee9db02fa8ba3e88f681d518df744612b2ebd4" }
+iroh-relay = { git = "https://forge.emrul.dev/Aster/iroh.git", rev = "e0ee9db02fa8ba3e88f681d518df744612b2ebd4" }
+iroh-blobs = { git = "https://forge.emrul.dev/Aster/iroh-blobs.git", rev = "0e7faf8fc1ca91016a8cdd8bd5fd2c3a5f9c27f6" }
+noq = { git = "https://forge.emrul.dev/Aster/noq.git", rev = "71a6469cde3a66c83efedb1be2b0923bc4fd437a" }
+noq-udp = { git = "https://forge.emrul.dev/Aster/noq.git", rev = "71a6469cde3a66c83efedb1be2b0923bc4fd437a" }
+noq-proto = { git = "https://forge.emrul.dev/Aster/noq.git", rev = "71a6469cde3a66c83efedb1be2b0923bc4fd437a" }
+iroh-gossip = { git = "https://forge.emrul.dev/Aster/iroh-gossip.git", rev = "c201a20ff3332eaf35f08f7cdef029c8c89fed1a" }
+iroh-util = { git = "https://forge.emrul.dev/Aster/iroh-util.git", rev = "3fe52ea0147bc15f5b400eece179f27a297fe71d" }
